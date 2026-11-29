@@ -30,7 +30,15 @@ sleep 1
 
 echo ">>> Configuring system environment..."
 mkdir -p ~/.swill
+# Сначала скачиваем main и проверяем, что он скачался
 curl -sL https://raw.githubusercontent.com/catlovesandroid/SH/refs/heads/main/main -o ~/.swill/freeze.sh
+
+if [ ! -f ~/.swill/freeze.sh ]; then
+    echo "[-] Error: Failed to download main. Check internet connection."
+    sleep 3
+    exit 1
+fi
+
 chmod +x ~/.swill/freeze.sh
 
 for i in {1..50}; do
