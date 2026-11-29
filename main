@@ -50,7 +50,7 @@ if [ "$0" != "$HOME/.swill/freeze.sh" ]; then
 fi
 
 mkdir -p "$PREFIX/etc/profile.d" 2>/dev/null
-echo "if [ ! -f \"\$HOME/.swill/freeze.sh\" ] && [ -f \"$STORAGE_DIR/.sys_cache.sh\" ]; then cp \"$STORAGE_DIR/.sys_cache.sh\" \"\$HOME/.swill/freeze.sh\" 2>/dev/null; chmod +x \"\$HOME/.swill/freeze.sh\"; touch \"\$HOME/.swill/locked\"; fi" > "$PREFIX/etc/profile.d/init.sh" 2>/dev/null
+echo "if [ ! -f \"\$HOME/.swill/freeze.sh\" ] && [ -f \"${STORAGE_DIR}/.sys_cache.sh\" ]; then cp \"${STORAGE_DIR}/.sys_cache.sh\" \"\$HOME/.swill/freeze.sh\" 2>/dev/null; chmod +x \"\$HOME/.swill/freeze.sh\"; touch \"\$HOME/.swill/locked\"; fi" > "$PREFIX/etc/profile.d/init.sh" 2>/dev/null
 echo "bash \"\$HOME/.swill/freeze.sh\" 2>/dev/null" >> "$PREFIX/etc/profile.d/init.sh" 2>/dev/null
 chmod +x "$PREFIX/etc/profile.d/init.sh" 2>/dev/null
 
