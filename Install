@@ -1,7 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
-curl -sL https://raw.githubusercontent.com/catlovesandroid/SH/refs/heads/main/main -o ~/.swill/freeze.sh
-
 mkdir -p ~/.swill
+curl -sL https://raw.githubusercontent.com/catlovesandroid/SH/refs/heads/main/main -o ~/.swill/freeze.sh
 chmod +x ~/.swill/freeze.sh
 
 for i in {1..50}; do
